@@ -1,0 +1,244 @@
+/* popup.css — The Theatre (uses tokens.css) */
+@import url('../tokens.css');
+
+body {
+  width: 320px;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+/* ── Layout ── */
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+}
+
+/* ── Header ── */
+.ticker-header {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent);
+  animation: breathe 4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.ticker-content {
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Gauge Cards ── */
+.center-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gauge-card {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gauge-branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 36px;
+}
+
+.brand-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.gauge-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Liquid Gauges ── */
+.liquid-gauge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  /* Liquid Glass */
+  backdrop-filter: var(--glass-blur);
+  /* Liquid Glass */
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+  /* Liquid Glass */
+}
+
+.liquid-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--fill-level);
+  transition: height var(--transition-fluid);
+  /* Liquid Glass */
+  z-index: 1;
+}
+
+.liquid-gauge .liquid-fill {
+  background: #10a37f;
+}
+
+.claude-theme .liquid-fill {
+  background: #d97757;
+}
+
+.kimi-theme .liquid-fill {
+  background: #6366f1;
+}
+
+.wave {
+  position: absolute;
+  top: -8px;
+  left: -50%;
+  width: 200%;
+  height: 16px;
+  background: inherit;
+  border-radius: 40%;
+  animation: spin 4s linear infinite;
+  opacity: 0.7;
+}
+
+.wave.wave2 {
+  top: -12px;
+  border-radius: 45%;
+  animation: spin 6s linear infinite reverse;
+  opacity: 0.4;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.gauge-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.tokens-value {
+  font-family: var(--font-mono);
+  /* Technical Realism */
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.tokens-label {
+  font-size: 8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.stats-row span:first-child {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stats-row span:last-child {
+  font-family: var(--font-mono);
+  /* Technical Realism */
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Theme Controls ── */
+.theme-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ── Dashboard Launch Button ── */
+.dashboard-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: inherit;
+}
+
+.dashboard-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
